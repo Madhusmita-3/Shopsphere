@@ -1,0 +1,46 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/reset.css' %}">
+
+<div class="reset-wrapper">
+
+    <form method="POST" class="reset-card">
+        {% csrf_token %}
+
+        <h2>🔐 Reset Password</h2>
+
+        {% if wrong %}
+        <p class="error">Old password is wrong</p>
+        {% endif %}
+
+        {% if same %}
+        <p class="error">New password is same as old password</p>
+        {% endif %}
+
+        <div class="field">
+            <input type="text" value="{{request.user.username}}" readonly>
+            <label>Username</label>
+        </div>
+
+        {% if new_pass %}
+        <div class="field">
+            <input type="password" name="newpasw" required>
+            <label>New Password</label>
+        </div>
+        {% else %}
+        <div class="field">
+            <input type="password" name="oldpasw" required>
+            <label>Old Password</label>
+        </div>
+        {% endif %}
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

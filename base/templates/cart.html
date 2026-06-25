@@ -1,0 +1,41 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<h1 class="cart-title">🛒 Your Cart</h1>
+
+<div class="cart-container">
+
+    {% for item in cartproducts %}
+
+    <div class="cart-card">
+
+        <div class="cart-info">
+            <h3>{{item.pname}}</h3>
+            <p>Category: {{item.pcategory}}</p>
+            <p>Price: ₹{{item.price}}</p>
+        </div>
+
+        <div class="cart-qty">
+            <a href="{% url 'decrement' item.id %}" class="qty-btn">-</a>
+            <span>{{item.quantity}}</span>
+            <a href="{% url 'increment' item.id %}" class="qty-btn">+</a>
+        </div>
+
+        <div class="cart-total">
+            ₹{{item.totalprice}}
+        </div>
+
+        <div class="cart-remove">
+            <a href="{% url 'remove' item.id %}">Remove</a>
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<h2 class="total-amount">Total Amount: ₹{{TA}}</h2>
+
+{% endblock %}

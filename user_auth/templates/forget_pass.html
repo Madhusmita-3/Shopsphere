@@ -1,0 +1,29 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+
+
+<div class="forget-wrapper">
+
+    <form method="POST" class="forget-card">
+        {% csrf_token %}
+
+        <h2>Forgot Password 🔐</h2>
+
+        {% if error %}
+        <p class="error">User Not Found ...</p>
+        {% endif %}
+
+        <div class="field">
+            <input type="text" name="username" required>
+            <label>Enter Username</label>
+        </div>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</div>
+
+{% endblock %}
